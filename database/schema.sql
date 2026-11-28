@@ -1,15 +1,9 @@
--- =====================================================
--- PUSL2019 IMR - AI Projects & Services Freelancing Platform
--- schema.sql  (MySQL 8.0.16+)
--- DRAFT: Chuthu's ER diagram must match these tables.
--- Run order: schema -> sample_data -> functions -> views -> procedures -> triggers
--- =====================================================
+
 
 DROP DATABASE IF EXISTS ai_freelance_db;
 CREATE DATABASE ai_freelance_db;
 USE ai_freelance_db;
 
--- ---------- Freelancer ----------
 CREATE TABLE freelancer (
     freelancer_id   INT AUTO_INCREMENT PRIMARY KEY,
     full_name       VARCHAR(100) NOT NULL,
@@ -22,7 +16,6 @@ CREATE TABLE freelancer (
     account_status  ENUM('Active','Suspended') NOT NULL DEFAULT 'Active'
 );
 
--- ---------- Client / Organization ----------
 CREATE TABLE client (
     client_id       INT AUTO_INCREMENT PRIMARY KEY,
     org_name        VARCHAR(120) NOT NULL,
@@ -34,7 +27,6 @@ CREATE TABLE client (
     account_status  ENUM('Active','Suspended') NOT NULL DEFAULT 'Active'
 );
 
--- ---------- AI Skill ----------
 CREATE TABLE ai_skill (
     skill_id    INT AUTO_INCREMENT PRIMARY KEY,
     skill_name  VARCHAR(80) NOT NULL UNIQUE,
@@ -42,7 +34,6 @@ CREATE TABLE ai_skill (
                      'Generative AI','Data Analytics') NOT NULL
 );
 
--- ---------- AI Service ----------
 CREATE TABLE ai_service (
     service_id    INT AUTO_INCREMENT PRIMARY KEY,
     service_name  VARCHAR(100) NOT NULL UNIQUE,
@@ -52,7 +43,6 @@ CREATE TABLE ai_service (
     description   VARCHAR(255)
 );
 
--- ---------- Freelancer <-> Skill (M:N) ----------
 CREATE TABLE freelancer_skill (
     freelancer_id    INT NOT NULL,
     skill_id         INT NOT NULL,
@@ -63,7 +53,6 @@ CREATE TABLE freelancer_skill (
     FOREIGN KEY (skill_id)      REFERENCES ai_skill(skill_id)        ON DELETE CASCADE
 );
 
--- ---------- Freelancer <-> Service (M:N) ----------
 CREATE TABLE freelancer_service (
     freelancer_id  INT NOT NULL,
     service_id     INT NOT NULL,
@@ -73,7 +62,6 @@ CREATE TABLE freelancer_service (
     FOREIGN KEY (service_id)    REFERENCES ai_service(service_id)    ON DELETE CASCADE
 );
 
--- ---------- Project ----------
 CREATE TABLE project (
     project_id   INT AUTO_INCREMENT PRIMARY KEY,
     client_id    INT NOT NULL,
@@ -89,7 +77,6 @@ CREATE TABLE project (
     CHECK (deadline >= posted_date)
 );
 
--- ---------- Project requirements (required skills, M:N) ----------
 CREATE TABLE project_skill (
     project_id    INT NOT NULL,
     skill_id      INT NOT NULL,
@@ -99,7 +86,6 @@ CREATE TABLE project_skill (
     FOREIGN KEY (skill_id)   REFERENCES ai_skill(skill_id)  ON DELETE CASCADE
 );
 
--- ---------- Proposal ----------
 CREATE TABLE proposal (
     proposal_id    INT AUTO_INCREMENT PRIMARY KEY,
     project_id     INT NOT NULL,
@@ -114,7 +100,6 @@ CREATE TABLE proposal (
     FOREIGN KEY (freelancer_id) REFERENCES freelancer(freelancer_id)
 );
 
--- ---------- Assignment (selected freelancer for a project) ----------
 -- outstanding_amount is calculated automatically from agreed - paid
 CREATE TABLE assignment (
     assignment_id      INT AUTO_INCREMENT PRIMARY KEY,
@@ -133,7 +118,6 @@ CREATE TABLE assignment (
     CHECK (paid_amount <= agreed_amount)
 );
 
--- ---------- Payment ----------
 CREATE TABLE payment (
     payment_id     INT AUTO_INCREMENT PRIMARY KEY,
     assignment_id  INT NOT NULL,
@@ -144,7 +128,6 @@ CREATE TABLE payment (
     FOREIGN KEY (assignment_id) REFERENCES assignment(assignment_id)
 );
 
--- ---------- Review (client reviews freelancer / freelancer reviews client) ----------
 CREATE TABLE review (
     review_id      INT AUTO_INCREMENT PRIMARY KEY,
     assignment_id  INT NOT NULL,
@@ -156,7 +139,6 @@ CREATE TABLE review (
     FOREIGN KEY (assignment_id) REFERENCES assignment(assignment_id) ON DELETE CASCADE
 );
 
--- ---------- Complaint / Dispute (handled by admin) ----------
 CREATE TABLE complaint (
     complaint_id  INT AUTO_INCREMENT PRIMARY KEY,
     project_id    INT NOT NULL,
