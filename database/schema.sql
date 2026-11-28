@@ -103,7 +103,7 @@ CREATE TABLE proposal (
 -- outstanding_amount is calculated automatically from agreed - paid
 CREATE TABLE assignment (
     assignment_id      INT AUTO_INCREMENT PRIMARY KEY,
-    project_id         INT NOT NULL UNIQUE,      -- one freelancer per project
+    project_id         INT NOT NULL UNIQUE,     
     freelancer_id      INT NOT NULL,
     proposal_id        INT NULL,
     agreed_amount      DECIMAL(12,2) NOT NULL CHECK (agreed_amount > 0),
@@ -131,11 +131,11 @@ CREATE TABLE payment (
 CREATE TABLE review (
     review_id      INT AUTO_INCREMENT PRIMARY KEY,
     assignment_id  INT NOT NULL,
-    reviewer_type  ENUM('Client','Freelancer') NOT NULL,   -- who wrote it
+    reviewer_type  ENUM('Client','Freelancer') NOT NULL,  
     rating         TINYINT NOT NULL CHECK (rating BETWEEN 1 AND 5),
     comment        VARCHAR(500),
     review_date    DATE NOT NULL DEFAULT (CURRENT_DATE),
-    UNIQUE (assignment_id, reviewer_type),                 -- one review per side
+    UNIQUE (assignment_id, reviewer_type),                
     FOREIGN KEY (assignment_id) REFERENCES assignment(assignment_id) ON DELETE CASCADE
 );
 
