@@ -20,6 +20,7 @@ app.get('/api/freelancers', async (req, res) => {
 // API routes
 app.use('/api/projects', require('./routes/projects'));
 app.use('/api/proposals', require('./routes/proposals'));
+app.use('/api/payments', require('./routes/payments'));
 
 app.listen(process.env.PORT, () =>
   console.log(`Server running on http://localhost:${process.env.PORT}`));
