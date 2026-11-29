@@ -12,7 +12,7 @@ BEGIN
     SET status = 'In Progress'
     WHERE project_id = NEW.project_id;
 
-    -- 2. accept otheres reject 
+    -- 2. accept otheres reject
     IF NEW.proposal_id IS NOT NULL THEN
         UPDATE proposal
         SET status = 'Accepted'
