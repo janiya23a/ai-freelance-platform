@@ -1,5 +1,4 @@
-require('dotenv').config();
-const express = require('express');
+require('dotenv').config({ path: require('path').join(__dirname, '.env') });const express = require('express');
 const cors = require('cors');
 const pool = require('./db');
 
@@ -7,7 +6,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// test frelances 
+// list frelance
 app.get('/api/freelancers', async (req, res) => {
   try {
     const [rows] = await pool.query('SELECT * FROM freelancer');
@@ -16,6 +15,9 @@ app.get('/api/freelancers', async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+
+// route
+app.use('/api/projects', require('./routes/projects'));
 
 app.listen(process.env.PORT, () =>
   console.log(`Server running on http://localhost:${process.env.PORT}`));
