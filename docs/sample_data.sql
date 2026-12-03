@@ -91,3 +91,38 @@ INSERT INTO freelancer_service (freelancer_id, service_id, offered_price) VALUES
 (10, 8,  850.00),
 (11, 7,  210.00),
 (12, 1,  320.00);
+
+INSERT INTO project (project_id, client_id, service_id, title, description, budget, posted_date, deadline, status) VALUES
+(1,  1,  1,    'Customer Churn Prediction Model',      'Predict which subscribers will cancel within 90 days using usage history.',   1200.00, '2026-01-10', '2026-02-28', 'Completed'),
+(2,  2,  4,    'Sinhala and English Support Chatbot',  'Customer support chatbot for an online retail website.',                      2500.00, '2026-01-15', '2026-03-15', 'Completed'),
+(3,  3,  5,    'Product Defect Detection',             'Detect surface defects on factory line images in real time.',                 3000.00, '2026-02-01', '2026-04-10', 'Completed'),
+(4,  4,  7,    'Sales Dashboard and Analytics',        'Interactive sales and inventory dashboard for management.',                    900.00, '2026-02-10', '2026-03-20', 'Completed'),
+(5,  5,  6,    'Marketing Content Generator',          'Generate social media captions and ad copy from product data.',               1500.00, '2026-03-01', '2026-12-15', 'Completed'),
+(6,  6,  10,   'Tea Leaf Image Classifier',            'Classify tea leaf grades from photos taken in the field.',                    1800.00, '2026-03-10', '2026-12-20', 'Completed'),
+(7,  7,  3,    'Legal Document Summarization Tool',    'Summarize long legal documents into short briefs.',                           1100.00, '2026-04-05', '2026-12-10', 'In Progress'),
+(8,  8,  1,    'Demand Forecasting Model',             'Forecast weekly product demand for 200 SKUs.',                                2200.00, '2026-04-20', '2026-12-30', 'In Progress'),
+(9,  9,  8,    'Fine-tune LLM for Legal Q&A',          'Fine-tune an open LLM to answer questions on contract law.',                  4000.00, '2026-05-02', '2027-01-15', 'In Progress'),
+(10, 10, 5,    'Safety Equipment Detection System',    'Detect missing helmets and vests on construction site cameras.',              1300.00, '2026-05-15', '2027-01-20', 'In Progress'),
+(11, 1,  NULL, 'Customer Review Sentiment Analysis',   'Classify customer reviews as positive, neutral or negative.',                  800.00, '2026-11-01', '2027-01-31', 'Open'),
+(12, 3,  6,    'AI Image Generation for Ads',          'Generate product advert visuals with a diffusion model workflow.',            1600.00, '2026-11-10', '2027-02-15', 'Open');
+
+INSERT INTO project_skill (project_id, skill_id, min_proficiency) VALUES
+(1,  1,  'Expert'),
+(1,  10, 'Intermediate'),
+(2,  4,  'Intermediate'),
+(2,  5,  'Intermediate'),
+(3,  6,  'Expert'),
+(3,  7,  'Intermediate'),
+(4,  10, 'Intermediate'),
+(4,  11, 'Intermediate'),
+(5,  8,  'Intermediate'),
+(5,  4,  'Intermediate'),
+(6,  3,  'Intermediate'),
+(6,  6,  'Intermediate'),
+(7,  4,  'Expert'),
+(8,  12, 'Expert'),
+(8,  1,  'Intermediate'),
+(9,  9,  'Expert'),
+(9,  8,  'Intermediate'),
+(10, 7,  'Expert'),
+(11, 4,  'Intermediate');
