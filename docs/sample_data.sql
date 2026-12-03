@@ -25,3 +25,29 @@ INSERT INTO freelancer (freelancer_id, full_name, email, phone, country, hourly_
 (10, 'Oliver Grant',           'oliver.g@freelance.example',  '+44 7700 900010', 'United Kingdom', 60.00, 'LLM fine-tuning and NLP consultant.',                                      '2025-10-11', 'Active'),
 (11, 'Hasini De Silva',        'hasini.d@freelance.example',  '+94 77 100 0011', 'Sri Lanka',      27.00, 'BI developer and data visualization expert.',                              '2025-11-04', 'Active'),
 (12, 'Lahiru Senanayake',      'lahiru.s@freelance.example',  '+94 77 100 0012', 'Sri Lanka',      48.00, 'Forecasting and time series modelling specialist.',                        '2025-11-26', 'Active');
+
+INSERT INTO ai_skill (skill_id, skill_name, category) VALUES
+(1,  'Scikit-learn',             'Machine Learning'),
+(2,  'TensorFlow',               'Deep Learning'),
+(3,  'PyTorch',                  'Deep Learning'),
+(4,  'Hugging Face Transformers','NLP'),
+(5,  'spaCy',                    'NLP'),
+(6,  'OpenCV',                   'Computer Vision'),
+(7,  'YOLO Object Detection',    'Computer Vision'),
+(8,  'Prompt Engineering',       'Generative AI'),
+(9,  'LLM Fine-tuning',          'Generative AI'),
+(10, 'Pandas and NumPy',         'Data Analytics'),
+(11, 'Power BI',                 'Data Analytics'),
+(12, 'Time Series Forecasting',  'Machine Learning');
+
+INSERT INTO ai_service (service_id, service_name, category, base_price, description) VALUES
+(1,  'Predictive Modeling',               'Machine Learning', 300.00, 'Build and validate predictive ML models on business data'),
+(2,  'Deep Learning Model Development',   'Deep Learning',    500.00, 'Design and train custom neural networks'),
+(3,  'Text Summarization',                'NLP',              250.00, 'Automatic summarization of documents and reports'),
+(4,  'Chatbot Development',               'NLP',              400.00, 'Conversational assistants for customer support'),
+(5,  'Object Detection',                  'Computer Vision',  450.00, 'Detect and locate objects in images and video'),
+(6,  'Generative AI Content Solutions',   'Generative AI',    350.00, 'Text and image generation workflows for marketing'),
+(7,  'Data Visualization and Dashboards', 'Data Analytics',   200.00, 'Interactive dashboards and KPI reporting'),
+(8,  'LLM Fine-tuning',                   'Generative AI',    800.00, 'Adapt large language models to a specific domain'),
+(9,  'Data Cleaning and Preparation',     'Data Analytics',   150.00, 'Clean, label and prepare datasets for modelling'),
+(10, 'Image Recognition',                 'Computer Vision',  350.00, 'Classify images into categories');
