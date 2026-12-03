@@ -185,3 +185,29 @@ INSERT INTO payment (payment_id, assignment_id, amount, payment_date, method, st
 (15, 9,  1500.00, '2026-05-15', 'PayPal',        'Paid'),
 (16, 9,  1000.00, '2026-11-24', 'PayPal',        'Pending'),
 (17, 10, 400.00,  '2026-11-25', 'Card',          'Failed');
+
+INSERT INTO review (review_id, assignment_id, reviewer_type, rating, comment, review_date) VALUES
+(1,  1, 'Client',     5, 'Accurate model, delivered on time and well documented.', '2026-02-22'),
+(2,  1, 'Freelancer', 5, 'Clear requirements and quick payment.',                  '2026-02-23'),
+(3,  2, 'Client',     4, 'Chatbot works well, minor tuning needed on Sinhala slang.', '2026-03-12'),
+(4,  2, 'Freelancer', 5, 'Very responsive client.',                                '2026-03-12'),
+(5,  3, 'Client',     5, 'Detection accuracy exceeded our target.',                '2026-04-03'),
+(6,  3, 'Freelancer', 4, 'Good project, scope grew a little during the work.',     '2026-04-03'),
+(7,  4, 'Client',     4, 'Clean dashboard, delivered early.',                      '2026-03-17'),
+(8,  4, 'Freelancer', 5, 'Great communication.',                                   '2026-03-17'),
+(9,  5, 'Client',     4, 'Good content quality and prompt templates.',             '2026-10-17'),
+(10, 5, 'Freelancer', 5, 'Easy client to work with.',                              '2026-10-17'),
+(11, 6, 'Client',     5, 'Classifier works reliably on our field photos.',         '2026-10-22'),
+(12, 6, 'Freelancer', 4, 'Fair client, one late approval.',                        '2026-10-22');
+
+INSERT INTO complaint (complaint_id, project_id, raised_by, description, created_date, status) VALUES
+(1,  1,  'Client',     'Delivered report was missing the feature importance section.',       '2026-02-21', 'Resolved'),
+(2,  2,  'Freelancer', 'Client changed the requirements after the work started.',            '2026-02-15', 'Resolved'),
+(3,  3,  'Client',     'Detection model slower than agreed on our hardware.',                '2026-03-20', 'Resolved'),
+(4,  4,  'Freelancer', 'Second payment was delayed by two days.',                            '2026-03-10', 'Resolved'),
+(5,  5,  'Client',     'Initial prompt templates were off-brand.',                           '2026-04-10', 'Resolved'),
+(6,  6,  'Freelancer', 'Sample images were not sent on the agreed date.',                    '2026-04-05', 'Resolved'),
+(7,  7,  'Client',     'Summaries are too long for contract documents over 100 pages.',      '2026-11-10', 'Under Review'),
+(8,  8,  'Freelancer', 'Client has not approved the forecasting milestone for two weeks.',    '2026-11-18', 'Open'),
+(9,  9,  'Client',     'Training data cleaning is behind schedule.',                         '2026-11-20', 'Under Review'),
+(10, 10, 'Freelancer', 'Card payment failed and has not been retried.',                      '2026-11-25', 'Open');
