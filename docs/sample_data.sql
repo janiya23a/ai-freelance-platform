@@ -51,3 +51,43 @@ INSERT INTO ai_service (service_id, service_name, category, base_price, descript
 (8,  'LLM Fine-tuning',                   'Generative AI',    800.00, 'Adapt large language models to a specific domain'),
 (9,  'Data Cleaning and Preparation',     'Data Analytics',   150.00, 'Clean, label and prepare datasets for modelling'),
 (10, 'Image Recognition',                 'Computer Vision',  350.00, 'Classify images into categories');
+
+INSERT INTO freelancer_skill (freelancer_id, skill_id, proficiency, years_experience) VALUES
+(1,  1,  'Expert',       5),
+(1,  12, 'Intermediate', 3),
+(2,  4,  'Expert',       4),
+(2,  8,  'Intermediate', 2),
+(3,  6,  'Expert',       5),
+(3,  7,  'Expert',       3),
+(4,  10, 'Expert',       6),
+(4,  11, 'Intermediate', 3),
+(5,  2,  'Intermediate', 3),
+(5,  3,  'Intermediate', 2),
+(6,  3,  'Expert',       5),
+(6,  6,  'Intermediate', 3),
+(7,  4,  'Intermediate', 2),
+(7,  5,  'Expert',       4),
+(8,  9,  'Expert',       3),
+(8,  8,  'Expert',       3),
+(9,  1,  'Intermediate', 3),
+(9,  10, 'Intermediate', 4),
+(10, 9,  'Expert',       4),
+(10, 4,  'Expert',       5),
+(11, 11, 'Expert',       4),
+(11, 10, 'Expert',       3),
+(12, 12, 'Expert',       6),
+(12, 1,  'Expert',       5);
+
+INSERT INTO freelancer_service (freelancer_id, service_id, offered_price) VALUES
+(1,  1,  350.00),
+(2,  4,  420.00),
+(3,  5,  480.00),
+(4,  7,  220.00),
+(5,  2,  520.00),
+(6,  10, 380.00),
+(7,  3,  260.00),
+(8,  6,  370.00),
+(9,  9,  160.00),
+(10, 8,  850.00),
+(11, 7,  210.00),
+(12, 1,  320.00);
