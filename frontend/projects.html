@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav id="nav"></nav>
+  <main>
+    <h1>Projects and Proposals</h1>
+    <div id="msg" class="msg"></div>
+
+    <div class="card">
+      <h2>Post a project (client)</h2>
+      <form id="projectForm">
+        <label>Client <select id="client_id"></select></label>
+        <label>AI service <select id="service_id"></select></label>
+        <label>Title <input id="title" required></label>
+        <label>Budget <input id="budget" type="number" step="0.01" required></label>
+        <label>Deadline <input id="deadline" type="date" required></label>
+        <label class="full">Description <textarea id="description" rows="2"></textarea></label>
+        <div><button type="submit">Post project</button></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>All projects</h2>
+      <div id="projectList"></div>
+    </div>
+
+    <div class="card">
+      <h2>Submit a proposal (freelancer)</h2>
+      <form id="proposalForm">
+        <label>Project <select id="p_project"></select></label>
+        <label>Freelancer <select id="p_freelancer"></select></label>
+        <label>Bid amount <input id="bid_amount" type="number" step="0.01" required></label>
+        <label>Delivery days <input id="delivery_days" type="number" required></label>
+        <label class="full">Cover letter <textarea id="cover_letter" rows="2"></textarea></label>
+        <div><button type="submit">Submit proposal</button></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Proposals for a project</h2>
+      <label>Project <select id="view_project" onchange="loadProposals()"></select></label>
+      <div id="proposalList"></div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    async function loadProjects() {
+      const projects = await api('/api/projects');
+      document.getElementById('projectList').innerHTML = makeTable(projects);
+      const label = p => '#' + p.project_id + ' ' + p.title + ' (' + p.status + ')';
+      fillSelect('p_project', projects.filter(p => p.status === 'Open'), 'project_id', label);
+      fillSelect('view_project', projects, 'project_id', label);
+      loadProposals();
+    }
+
+    async function loadProposals() {
+      const id = document.getElementById('view_project').value;
+      if (!id) { return; }
+      const rows = await api('/api/proposals/project/' + id);
+      let html = '<table><tr><th>ID</th><th>Freelancer</th><th>Bid</th><th>Days</th><th>Status</th><th></th></tr>';
+      rows.forEach(r => {
+        html += '<tr><td>' + r.proposal_id + '</td><td>' + r.full_name + '</td><td>' + r.bid_amount +
+          '</td><td>' + r.delivery_days + '</td><td>' + r.status + '</td><td>' +
+          (r.status === 'Pending' ? '<button class="small" onclick="accept(' + r.proposal_id + ')">Accept</button>' : '') +
+          '</td></tr>';
+      });
+      document.getElementById('proposalList').innerHTML = html + '</table>';
+    }
+
+    async function accept(id) {
+      try {
+        const data = await api('/api/proposals/' + id + '/accept', 'POST');
+        showMessage('msg', data.message, true);
+        loadProjects();
+      } catch (err) {
+        showMessage('msg', err.message, false);
+      }
+    }
+
+    document.getElementById('projectForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        const data = await api('/api/projects', 'POST', {
+          client_id: document.getElementById('client_id').value,
+          service_id: document.getElementById('service_id').value || null,
+          title: document.getElementById('title').value,
+          description: document.getElementById('description').value,
+          budget: document.getElementById('budget').value,
+          deadline: document.getElementById('deadline').value
+        });
+        showMessage('msg', data.message, true);
+        e.target.reset();
+        loadProjects();
+      } catch (err) {
+        showMessage('msg', err.message, false);
+      }
+    });
+
+    document.getElementById('proposalForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        const data = await api('/api/proposals', 'POST', {
+          project_id: document.getElementById('p_project').value,
+          freelancer_id: document.getElementById('p_freelancer').value,
+          bid_amount: document.getElementById('bid_amount').value,
+          delivery_days: document.getElementById('delivery_days').value,
+          cover_letter: document.getElementById('cover_letter').value
+        });
+        showMessage('msg', data.message, true);
+        e.target.reset();
+        loadProposals();
+      } catch (err) {
+        showMessage('msg', err.message, false);
+      }
+    });
+
+    async function start() {
+      fillSelect('client_id', await api('/api/clients'), 'client_id', c => c.org_name);
+      const services = await api('/api/lookups/services');
+      document.getElementById('service_id').innerHTML = '<option value="">None</option>' +
+        services.map(s => '<option value="' + s.service_id + '">' + s.service_name + '</option>').join('');
+      fillSelect('p_freelancer', await api('/api/freelancers'), 'freelancer_id', f => f.full_name);
+      loadProjects();
+    }
+
+    start();
+  </script>
+</body>
+</html>
