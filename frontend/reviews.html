@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reviews</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav id="nav"></nav>
+  <main>
+    <h1>Reviews and Ratings</h1>
+    <div id="msg" class="msg"></div>
+
+    <div class="card">
+      <h2>Leave a review (completed projects only)</h2>
+      <form id="reviewForm">
+        <label>Completed assignment <select id="assignment_id"></select></label>
+        <label>Who is reviewing?
+          <select id="reviewer_type">
+            <option value="Client">Client (reviews the freelancer)</option>
+            <option value="Freelancer">Freelancer (reviews the client)</option>
+          </select>
+        </label>
+        <label>Rating (1 to 5) <input id="rating" type="number" min="1" max="5" required></label>
+        <label class="full">Comment <textarea id="comment" rows="2"></textarea></label>
+        <div><button type="submit">Save review</button></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>All reviews</h2>
+      <div id="list"></div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    async function loadReviews() {
+      document.getElementById('list').innerHTML = makeTable(await api('/api/reviews'));
+    }
+
+    document.getElementById('reviewForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        const data = await api('/api/reviews', 'POST', {
+          assignment_id: document.getElementById('assignment_id').value,
+          reviewer_type: document.getElementById('reviewer_type').value,
+          rating: document.getElementById('rating').value,
+          comment: document.getElementById('comment').value
+        });
+        showMessage('msg', data.message, true);
+        e.target.reset();
+        loadReviews();
+      } catch (err) {
+        showMessage('msg', err.message, false);
+      }
+    });
+
+    async function start() {
+      const all = await api('/api/payments/assignments');
+      const done = all.filter(a => a.status === 'Completed');
+      fillSelect('assignment_id', done, 'assignment_id', a => '#' + a.assignment_id + ' ' + a.title + ' - ' + a.freelancer);
+      loadReviews();
+    }
+
+    start();
+  </script>
+</body>
+</html>
