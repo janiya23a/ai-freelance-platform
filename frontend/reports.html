@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav id="nav"></nav>
+  <main>
+    <h1>Reports (Admin and Managers)</h1>
+    <div id="msg" class="msg"></div>
+
+    <div class="card">
+      <h2>Freelancer project summary (view)</h2>
+      <div id="freelancers"></div>
+    </div>
+
+    <div class="card">
+      <h2>Project payment summary (view)</h2>
+      <div id="projects"></div>
+    </div>
+
+    <div class="card">
+      <h2>Client project summary (view)</h2>
+      <div id="clients"></div>
+    </div>
+
+    <div class="card">
+      <h2>Find freelancers by skill (stored procedure)</h2>
+      <form id="skillForm">
+        <label>Skill <select id="skill"></select></label>
+        <div><button type="submit">Search</button></div>
+      </form>
+      <div id="skillResult"></div>
+    </div>
+
+    <div class="card">
+      <h2>Revenue report (stored procedure)</h2>
+      <form id="revenueForm">
+        <label>From <input id="start" type="date" value="2026-01-01"></label>
+        <label>To <input id="end" type="date" value="2026-12-31"></label>
+        <div><button type="submit">Show report</button></div>
+      </form>
+      <div id="revenueResult"></div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('skillForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        const skill = encodeURIComponent(document.getElementById('skill').value);
+        document.getElementById('skillResult').innerHTML = makeTable(await api('/api/reports/find-freelancers?skill=' + skill));
+      } catch (err) {
+        showMessage('msg', err.message, false);
+      }
+    });
+
+    document.getElementById('revenueForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        const start = document.getElementById('start').value;
+        const end = document.getElementById('end').value;
+        document.getElementById('revenueResult').innerHTML = makeTable(await api('/api/reports/revenue?start=' + start + '&end=' + end));
+      } catch (err) {
+        showMessage('msg', err.message, false);
+      }
+    });
+
+    async function start() {
+      try {
+        document.getElementById('freelancers').innerHTML = makeTable(await api('/api/reports/freelancers'));
+        document.getElementById('projects').innerHTML = makeTable(await api('/api/reports/projects'));
+        document.getElementById('clients').innerHTML = makeTable(await api('/api/reports/clients'));
+        const skills = await api('/api/lookups/skills');
+        fillSelect('skill', skills, 'skill_name', s => s.skill_name);
+      } catch (err) {
+        showMessage('msg', err.message, false);
+      }
+    }
+
+    start();
+  </script>
+</body>
+</html>
