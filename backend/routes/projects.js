@@ -2,7 +2,6 @@ const express = require('express');
 const pool = require('../db');
 const router = express.Router();
 
-// list slient names
 router.get('/', async (req, res) => {
   try {
     const [rows] = await pool.query(
@@ -18,7 +17,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// one projhects
 router.get('/:id', async (req, res) => {
   try {
     const [rows] = await pool.query(
@@ -33,11 +31,9 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// post a new project 
 router.post('/', async (req, res) => {
   const { client_id, service_id, title, description, budget, deadline } = req.body;
 
-  // basic validation
   if (!client_id || !title || !budget || !deadline) {
     return res.status(400).json({ error: 'client_id, title, budget and deadline are required' });
   }

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Freelancing Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav id="nav"></nav>
+  <main>
+    <h1>AI Projects and Services Freelancing Platform</h1>
+
+    <div class="stats">
+      <div class="stat"><b id="projects">-</b>Projects</div>
+      <div class="stat"><b id="freelancers">-</b>Freelancers</div>
+      <div class="stat"><b id="clients">-</b>Clients</div>
+      <div class="stat"><b id="reviews">-</b>Reviews</div>
+    </div>
+
+    <div class="card">
+      <h2>Choose your role</h2>
+      <select id="role" onchange="showRole()" style="margin-bottom:6px">
+        <option value="client">Client / Organization</option>
+        <option value="freelancer">Freelancer</option>
+        <option value="admin">Admin / Manager</option>
+      </select>
+      <div class="links" id="roleLinks"></div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    const roleLinks = {
+      client: '<a href="projects.html">Post a project</a><a href="payments.html">Make a payment</a><a href="reviews.html">Review a freelancer</a>',
+      freelancer: '<a href="freelancers.html">My profile and skills</a><a href="projects.html">Submit a proposal</a><a href="reviews.html">Review a client</a>',
+      admin: '<a href="reports.html">Reports</a><a href="payments.html">Payments</a><a href="freelancers.html">Freelancers</a>'
+    };
+
+    function showRole() {
+      const role = document.getElementById('role').value;
+      localStorage.setItem('role', role);
+      document.getElementById('roleLinks').innerHTML = roleLinks[role];
+    }
+
+    async function loadStats() {
+      document.getElementById('role').value = localStorage.getItem('role') || 'client';
+      showRole();
+      document.getElementById('projects').textContent = (await api('/api/projects')).length;
+      document.getElementById('freelancers').textContent = (await api('/api/freelancers')).length;
+      document.getElementById('clients').textContent = (await api('/api/clients')).length;
+      document.getElementById('reviews').textContent = (await api('/api/reviews')).length;
+    }
+
+    loadStats();
+  </script>
+</body>
+</html>

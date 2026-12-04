@@ -2,7 +2,6 @@ const express = require('express');
 const pool = require('../db');
 const router = express.Router();
 
-// all assignments with amounts
 router.get('/assignments', async (req, res) => {
   try {
     const [rows] = await pool.query(
@@ -19,7 +18,6 @@ router.get('/assignments', async (req, res) => {
   }
 });
 
-//  payments of one assignment
 router.get('/assignment/:id', async (req, res) => {
   try {
     const [rows] = await pool.query(
@@ -33,7 +31,6 @@ router.get('/assignment/:id', async (req, res) => {
   }
 });
 
-//   record a payment
 router.post('/', async (req, res) => {
   const { assignment_id, amount, method, status } = req.body;
 
@@ -49,14 +46,13 @@ router.post('/', async (req, res) => {
     );
     res.status(201).json({ payment_id: result.insertId, message: 'Payment recorded' });
   } catch (err) {
-    if (err.code === 'ER_CHECK_CONSTRAINT_VIOLATED') {
+    if (err.code === 'ER_CHECK_CONSTRAINT_VIOLATED' || /constraint/i.test(err.message)) {
       return res.status(400).json({ error: 'Payment is more than the outstanding amount' });
     }
     res.status(400).json({ error: err.message });
   }
 });
 
-// mark a Pending payment as Paid 
 router.post('/:id/pay', async (req, res) => {
   try {
     const [result] = await pool.query(
@@ -69,7 +65,7 @@ router.post('/:id/pay', async (req, res) => {
     }
     res.json({ message: 'Payment marked as Paid' });
   } catch (err) {
-    if (err.code === 'ER_CHECK_CONSTRAINT_VIOLATED') {
+    if (err.code === 'ER_CHECK_CONSTRAINT_VIOLATED' || /constraint/i.test(err.message)) {
       return res.status(400).json({ error: 'Payment is more than the outstanding amount' });
     }
     res.status(400).json({ error: err.message });

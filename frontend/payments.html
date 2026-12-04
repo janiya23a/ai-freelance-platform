@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payments</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav id="nav"></nav>
+  <main>
+    <h1>Payments</h1>
+    <div id="msg" class="msg"></div>
+
+    <div class="card">
+      <h2>Assignments</h2>
+      <div id="assignments"></div>
+    </div>
+
+    <div class="card">
+      <h2>Record a payment</h2>
+      <form id="paymentForm">
+        <label>Assignment <select id="assignment_id" onchange="loadPayments()"></select></label>
+        <label>Amount <input id="amount" type="number" step="0.01" required></label>
+        <label>Method
+          <select id="method">
+            <option>Bank Transfer</option>
+            <option>Card</option>
+            <option>PayPal</option>
+            <option>Cash</option>
+          </select>
+        </label>
+        <label>Status
+          <select id="status">
+            <option>Paid</option>
+            <option>Pending</option>
+          </select>
+        </label>
+        <div><button type="submit">Record payment</button></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Payments of the selected assignment</h2>
+      <div id="paymentList"></div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    async function loadAssignments() {
+      const rows = await api('/api/payments/assignments');
+      document.getElementById('assignments').innerHTML = makeTable(rows);
+      const current = document.getElementById('assignment_id').value;
+      fillSelect('assignment_id', rows, 'assignment_id', a => '#' + a.assignment_id + ' ' + a.title);
+      if (current) { document.getElementById('assignment_id').value = current; }
+      loadPayments();
+    }
+
+    async function loadPayments() {
+      const id = document.getElementById('assignment_id').value;
+      if (!id) { return; }
+      const rows = await api('/api/payments/assignment/' + id);
+      let html = '<table><tr><th>ID</th><th>Amount</th><th>Date</th><th>Method</th><th>Status</th><th></th></tr>';
+      rows.forEach(r => {
+        html += '<tr><td>' + r.payment_id + '</td><td>' + r.amount + '</td><td>' + r.payment_date +
+          '</td><td>' + r.method + '</td><td>' + r.status + '</td><td>' +
+          (r.status === 'Pending' ? '<button class="small" onclick="markPaid(' + r.payment_id + ')">Mark paid</button>' : '') +
+          '</td></tr>';
+      });
+      document.getElementById('paymentList').innerHTML = html + '</table>';
+    }
+
+    async function markPaid(id) {
+      try {
+        const data = await api('/api/payments/' + id + '/pay', 'POST');
+        showMessage('msg', data.message, true);
+        loadAssignments();
+      } catch (err) {
+        showMessage('msg', err.message, false);
+      }
+    }
+
+    document.getElementById('paymentForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        const data = await api('/api/payments', 'POST', {
+          assignment_id: document.getElementById('assignment_id').value,
+          amount: document.getElementById('amount').value,
+          method: document.getElementById('method').value,
+          status: document.getElementById('status').value
+        });
+        showMessage('msg', data.message, true);
+        document.getElementById('amount').value = '';
+        loadAssignments();
+      } catch (err) {
+        showMessage('msg', err.message, false);
+      }
+    });
+
+    loadAssignments();
+  </script>
+</body>
+</html>

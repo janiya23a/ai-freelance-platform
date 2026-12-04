@@ -2,7 +2,6 @@ const express = require('express');
 const pool = require('../db');
 const router = express.Router();
 
-// GET /api/proposals/project/:projectId : proposals for one project
 router.get('/project/:projectId', async (req, res) => {
   try {
     const [rows] = await pool.query(
@@ -20,7 +19,6 @@ router.get('/project/:projectId', async (req, res) => {
   }
 });
 
-// POST /api/proposals : a freelancer submits a proposal
 router.post('/', async (req, res) => {
   const { project_id, freelancer_id, bid_amount, delivery_days, cover_letter } = req.body;
 
@@ -31,7 +29,6 @@ router.post('/', async (req, res) => {
   }
 
   try {
-    // the project must exist and be Open
     const [proj] = await pool.query(
       'SELECT status FROM project WHERE project_id = ?', [project_id]
     );
@@ -56,8 +53,6 @@ router.post('/', async (req, res) => {
   }
 });
 
-// POST /api/proposals/:id/accept : client selects this freelancer
-// Creates the assignment. Trigger 1 then sets the project to In Progress.
 router.post('/:id/accept', async (req, res) => {
   try {
     const [rows] = await pool.query(
